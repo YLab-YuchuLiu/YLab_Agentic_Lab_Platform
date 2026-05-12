@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this prototype framework, please cite it as below."
+title: "YLab Agentic Lab: A Minimal Agent-Ready Laboratory Automation Prototype"
+authors:
+  - family-names: Liu
+    given-names: Yuchu
+version: 0.1.0
+date-released: 2026-05-12
+license: MIT
+abstract: "A curated public prototype demonstrating command-block based laboratory automation, data provenance, mock instruments, and JSON interfaces for AI-agent-driven experimental workflows."

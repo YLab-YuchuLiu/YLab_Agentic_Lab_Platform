@@ -1,0 +1,57 @@
+{
+  "experiment_name": "demo_multiobjective_characterization",
+  "submitter_id": "multiobjective_agent",
+  "blocks": [
+    {
+      "instrument": "switcher",
+      "action": "set_channel",
+      "params": {
+        "channel": 2
+      },
+      "data_context": {
+        "sample_label": "SPE-004"
+      }
+    },
+    {
+      "instrument": "eis",
+      "action": "measure_eis",
+      "params": {
+        "f_start_hz": 50000,
+        "f_stop_hz": 5,
+        "points": 8,
+        "amplitude_mv": 10
+      },
+      "data_context": {
+        "sample_label": "SPE-004",
+        "temperature_c": 40,
+        "thickness_um": 90,
+        "electrode_diameter_mm": 2
+      }
+    },
+    {
+      "instrument": "mechanical",
+      "action": "tensile_test",
+      "params": {
+        "strain_max": 0.18,
+        "points": 8
+      },
+      "data_context": {
+        "sample_label": "SPE-004",
+        "comment": "Synthetic stress-strain measurement."
+      }
+    },
+    {
+      "instrument": "thermal",
+      "action": "dsc_scan",
+      "params": {
+        "start_c": -60,
+        "stop_c": 140,
+        "ramp_rate_c_min": 10
+      },
+      "data_context": {
+        "sample_label": "SPE-004"
+      }
+    }
+  ]
+}
+

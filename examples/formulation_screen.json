@@ -1,0 +1,74 @@
+{
+  "experiment_name": "demo_formulation_screen",
+  "submitter_id": "screening_agent",
+  "blocks": [
+    {
+      "instrument": "optimizer",
+      "action": "suggest_candidate",
+      "params": {
+        "objective": "maximize ionic conductivity while preserving mechanical integrity",
+        "iteration": 3
+      },
+      "data_context": {
+        "sample_label": "candidate-request"
+      }
+    },
+    {
+      "instrument": "liquid_handler",
+      "action": "dispense_formulation",
+      "params": {
+        "sample_label": "SPE-003",
+        "components": {
+          "ion_conducting_segment": 0.54,
+          "fixed_anion_monomer": 0.21,
+          "interface_stabilizer": 0.15,
+          "crosslinker": 0.10
+        },
+        "total_volume_ul": 120
+      },
+      "data_context": {
+        "sample_label": "SPE-003",
+        "comment": "Synthetic formulation screen example."
+      }
+    },
+    {
+      "instrument": "film_maker",
+      "action": "cast_film",
+      "params": {
+        "target_thickness_um": 100,
+        "drying_temperature_c": 55,
+        "drying_time_min": 45
+      },
+      "data_context": {
+        "sample_label": "SPE-003"
+      }
+    },
+    {
+      "instrument": "temperature",
+      "action": "set_temperature",
+      "params": {
+        "temperature_c": 25
+      },
+      "data_context": {
+        "sample_label": "SPE-003"
+      }
+    },
+    {
+      "instrument": "eis",
+      "action": "measure_eis",
+      "params": {
+        "f_start_hz": 100000,
+        "f_stop_hz": 1,
+        "points": 10,
+        "amplitude_mv": 10
+      },
+      "data_context": {
+        "sample_label": "SPE-003",
+        "temperature_c": 25,
+        "thickness_um": 100,
+        "electrode_diameter_mm": 2
+      }
+    }
+  ]
+}
+

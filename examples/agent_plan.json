@@ -1,0 +1,44 @@
+{
+  "experiment_name": "demo_polymer_electrolyte_screen",
+  "submitter_id": "example_agent",
+  "blocks": [
+    {
+      "instrument": "temperature",
+      "action": "set_temperature",
+      "params": {
+        "temperature_c": 25
+      },
+      "data_context": {
+        "sample_label": "SPE-001",
+        "comment": "Equilibrate at room temperature before EIS."
+      }
+    },
+    {
+      "instrument": "switcher",
+      "action": "set_channel",
+      "params": {
+        "channel": 1
+      },
+      "data_context": {
+        "sample_label": "SPE-001"
+      }
+    },
+    {
+      "instrument": "eis",
+      "action": "measure_eis",
+      "params": {
+        "f_start_hz": 100000,
+        "f_stop_hz": 1,
+        "points": 8,
+        "amplitude_mv": 10
+      },
+      "data_context": {
+        "sample_label": "SPE-001",
+        "temperature_c": 25,
+        "thickness_um": 120,
+        "electrode_diameter_mm": 2
+      }
+    }
+  ]
+}
+
